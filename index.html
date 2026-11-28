@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLink – Local Blood Donor Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" data-page="home" aria-label="Go to home page">
+        <span class="brand-icon">🩸</span>
+        <span>LifeLink <small>Local Blood Donor Directory</small></span>
+      </button>
+
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+
+      <nav id="nav" aria-label="Main navigation">
+        <button data-page="home" class="nav-link">Home</button>
+        <button data-page="find" class="nav-link">Find Donors</button>
+        <button data-page="register" class="nav-link">Become a Donor</button>
+        <button data-page="request" class="nav-link">Request Blood</button>
+        <button data-page="board" class="nav-link">Requests</button>
+        <button data-page="profile" class="nav-link">Donor Login</button>
+        <button data-page="about" class="nav-link">About &amp; Privacy</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= HOME ================= -->
+    <section id="page-home" class="page">
+      <div class="hero">
+        <h1>Find a blood donor. Fast. Safely.</h1>
+        <p>Hospitals and families can quickly reach willing donors in their area, while donors stay in control of their privacy.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" data-page="find">Find Donors</button>
+          <button class="btn btn-light" data-page="register">Register as Donor</button>
+          <button class="btn btn-outline" data-page="request">Post a Blood Request</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <h2 class="section-title">How it works</h2>
+      <div class="grid three">
+        <div class="card step"><span class="step-no">1</span><h3>Donors register</h3><p>A donor adds blood group, area and availability, and gives consent to be listed.</p></div>
+        <div class="card step"><span class="step-no">2</span><h3>Request is posted</h3><p>A hospital or family posts a request and the site suggests matching donors.</p></div>
+        <div class="card step"><span class="step-no">3</span><h3>Contact is mediated</h3><p>Phone numbers stay hidden. The donor receives the request and decides whether to respond.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= FIND DONORS ================= -->
+    <section id="page-find" class="page" hidden>
+      <h2 class="section-title">Find Donors</h2>
+      <div class="card filters">
+        <div class="field">
+          <label for="fGroup">Blood group</label>
+          <select id="fGroup"></select>
+        </div>
+        <div class="field">
+          <label for="fCity">City / area</label>
+          <input id="fCity" type="text" placeholder="e.g. Pune or Pimpri">
+        </div>
+        <label class="check"><input type="checkbox" id="fAvailable" checked> Only available donors</label>
+        <label class="check"><input type="checkbox" id="fVerified"> Only verified donors</label>
+      </div>
+      <p id="resultCount" class="muted"></p>
+      <div id="donorList" class="grid three"></div>
+    </section>
+
+    <!-- ================= REGISTER DONOR ================= -->
+    <section id="page-register" class="page" hidden>
+      <h2 class="section-title">Become a Donor</h2>
+      <form id="registerForm" class="card form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="rName">Full name</label>
+            <input id="rName" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="rAge">Age (18–65)</label>
+            <input id="rAge" type="number" min="18" max="65" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="rGroup">Blood group</label>
+            <select id="rGroup" required></select>
+          </div>
+          <div class="field">
+            <label for="rCity">City</label>
+            <input id="rCity" type="text" placeholder="e.g. Pune" required>
+          </div>
+          <div class="field">
+            <label for="rArea">Area / locality</label>
+            <input id="rArea" type="text" placeholder="e.g. Pimpri" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="rPhone">Mobile number (kept private)</label>
+            <input id="rPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required>
+          </div>
+          <div class="field">
+            <label for="rPin">Create a 4-digit PIN</label>
+            <input id="rPin" type="password" inputmode="numeric" maxlength="4" placeholder="Used to log in later" required>
+          </div>
+        </div>
+        <label class="check consent">
+          <input type="checkbox" id="rConsent" required>
+          I consent to be listed in this directory. I understand my phone number will NOT be shown publicly and I can change my availability or delete my data at any time.
+        </label>
+        <p id="registerError" class="error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Register as Donor</button>
+      </form>
+    </section>
+
+    <!-- ================= REQUEST BLOOD ================= -->
+    <section id="page-request" class="page" hidden>
+      <h2 class="section-title">Post a Blood Request</h2>
+      <form id="requestForm" class="card form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="qPatient">Patient name</label>
+            <input id="qPatient" type="text" required>
+          </div>
+          <div class="field">
+            <label for="qGroup">Blood group needed</label>
+            <select id="qGroup" required></select>
+          </div>
+          <div class="field">
+            <label for="qUnits">Units needed</label>
+            <input id="qUnits" type="number" min="1" max="10" value="1" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="qHospital">Hospital</label>
+            <input id="qHospital" type="text" required>
+          </div>
+          <div class="field">
+            <label for="qCity">City</label>
+            <input id="qCity" type="text" required>
+          </div>
+          <div class="field">
+            <label for="qUrgency">Urgency</label>
+            <select id="qUrgency">
+              <option>Normal</option>
+              <option>Urgent</option>
+              <option>Critical</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="qContactName">Your name</label>
+            <input id="qContactName" type="text" required>
+          </div>
+          <div class="field">
+            <label for="qContactPhone">Your mobile (shared only with a donor you contact)</label>
+            <input id="qContactPhone" type="tel" inputmode="numeric" maxlength="10" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="qNote">Note (optional)</label>
+          <input id="qNote" type="text" placeholder="e.g. Needed before 6 PM, ward number">
+        </div>
+        <p id="requestError" class="error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Post Request &amp; Find Matches</button>
+      </form>
+
+      <div id="matchBox" hidden>
+        <h3 class="section-title small">Suggested matching donors</h3>
+        <p class="muted">Ranked by same blood group, same city and verification. Use "Request contact" to send them a message.</p>
+        <div id="matchList" class="grid three"></div>
+      </div>
+    </section>
+
+    <!-- ================= REQUEST BOARD ================= -->
+    <section id="page-board" class="page" hidden>
+      <h2 class="section-title">Open Blood Requests</h2>
+      <p class="muted">Contact details are hidden here. Donors receive requests through their own login.</p>
+      <div id="boardList" class="grid three"></div>
+    </section>
+
+    <!-- ================= DONOR LOGIN / DASHBOARD ================= -->
+    <section id="page-profile" class="page" hidden>
+      <h2 class="section-title">Donor Login</h2>
+
+      <form id="loginForm" class="card form narrow" novalidate>
+        <div class="field">
+          <label for="lPhone">Registered mobile number</label>
+          <input id="lPhone" type="tel" inputmode="numeric" maxlength="10" required>
+        </div>
+        <div class="field">
+          <label for="lPin">4-digit PIN</label>
+          <input id="lPin" type="password" inputmode="numeric" maxlength="4" required>
+        </div>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <p class="muted small-text">Sample donor for testing: 9000000001 / PIN 1234</p>
+      </form>
+
+      <div id="dashboard" hidden></div>
+    </section>
+
+    <!-- ================= ADMIN (DEMO) ================= -->
+    <section id="page-admin" class="page" hidden>
+      <h2 class="section-title">Admin – Verify Donors (demo)</h2>
+      <p class="muted">Verification means an admin has confirmed the donor's details. Phone numbers are visible here only for verification.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Group</th><th>Location</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT & PRIVACY ================= -->
+    <section id="page-about" class="page" hidden>
+      <h2 class="section-title">About &amp; Privacy</h2>
+      <div class="card prose">
+        <h3>The problem</h3>
+        <p>When blood is needed urgently, hospitals and families often struggle to find willing donors nearby. LifeLink is a small directory that connects them while protecting donor privacy.</p>
+
+        <h3>Features</h3>
+        <ul>
+          <li>Donor registration with blood group, area and availability status</li>
+          <li>Blood request posting and automatic donor matching (using blood group compatibility)</li>
+          <li>Contact mediation – phone numbers are never shown publicly</li>
+          <li>Verification by an admin, shown as a ✔ badge</li>
+          <li>Consent controls – donors can pause availability or delete their data</li>
+        </ul>
+
+        <h3>Privacy choices</h3>
+        <ul>
+          <li>Only a masked name (for example "Rahul S.") is shown publicly.</li>
+          <li>A donor's phone number is never displayed. Requesters send a message and the donor decides whether to reply.</li>
+          <li>A donor can switch to "Not available" or delete the profile at any time.</li>
+        </ul>
+
+        <h3>Important disclaimer</h3>
+        <p>This is a student project prototype. All data is stored only in your own browser (localStorage) and sample donors are fictional. It does not check medical eligibility. In a real emergency, contact the hospital's blood bank or call the national emergency number 112.</p>
+
+        <h3>Built with</h3>
+        <p>HTML, CSS and plain JavaScript (no frameworks).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CONTACT DIALOG ================= -->
+  <dialog id="contactDialog">
+    <form id="contactForm" method="dialog" novalidate>
+      <h3 id="contactTitle">Request contact</h3>
+      <p class="muted small-text">The donor will see your name, number and message. Their number stays private.</p>
+      <div class="field">
+        <label for="cName">Your name</label>
+        <input id="cName" type="text" required>
+      </div>
+      <div class="field">
+        <label for="cPhone">Your mobile number</label>
+        <input id="cPhone" type="tel" inputmode="numeric" maxlength="10" required>
+      </div>
+      <div class="field">
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" rows="3" required></textarea>
+      </div>
+      <p id="contactError" class="error" role="alert"></p>
+      <div class="dialog-buttons">
+        <button type="button" class="btn btn-outline" id="cancelContact">Cancel</button>
+        <button type="submit" class="btn btn-primary">Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>LifeLink – First-year B.Tech CSE project | Prototype only, not for real medical use.</p>
+      <button class="link-btn" data-action="admin">Admin (demo)</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
